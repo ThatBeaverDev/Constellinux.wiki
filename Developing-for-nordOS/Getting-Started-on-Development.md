@@ -182,3 +182,21 @@ Puts your app in fullscreen, at the top of the stack.
 csw.terminal.set(PID, data)
 ```
 Sets data to the display of your app. Note that things like inputs will reset and defocus when this is done, so `document.getElementById` is recommended instead of this most of the time.
+
+# Step 3: Your repository
+Please _**Don't**_ submit a pull request to the Aurora repository. Instead, make your own repository (it doesn't even have to be new, just a folder) and put your code in a folder there.
+
+Eg:![[directories.png]]
+Then, you can commit to github. You will also need to enable GitHub Pages, since it's simpler.
+
+Now, the command to register this to an Aurora instance so it can install from here is:
+```bash
+sudo aurora source https://[username].github.io/[repository] as [username]
+```
+Note that the repository name only appears if there is more than once repository deployed to GitHub pages.
+
+Now, to install packages, you can run this command:
+```bash
+sudo aurora install [username].[packageName]
+```
+And there you go! Now you should be able to develop apps for nordOS!
