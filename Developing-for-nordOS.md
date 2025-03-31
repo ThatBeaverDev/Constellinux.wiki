@@ -1,1 +1,0 @@
-![[Getting-Started-on-Development]]
