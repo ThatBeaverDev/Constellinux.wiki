@@ -19,6 +19,20 @@ git clone https://github.com/ThatBeaverDev/aurora
 Then, you can open the nordOS folder in your editor.
 From there, I'd recommend opening Aurora too, in VS code you can use `File -> Add Folder to Workspace`.
 
+You remember that original directory, thatbeaverdev.github.io?
+In there is a python script, `localServer.py`. You can run it (feel free to change the port), and then access nordOS from the browser.
+
+Default port is 8080, so try `http://localhost:555`. You should, in theory, be presented with the github.io homepage. From here, you can navigate to nordOS.
+
+But, before you code away, there is a trick to make it boot faster. You can add ?dev=true to the URL of nordOS and when restarting, it will skip the bootloader and boot without a file. Also, with this enabled, `sse` in the console will allow access to the system object.
+This also means you can access process data from `sse.processes[PID]`. Have a mess about! when you run your program, it gets the highest PID yet (rising order), so it should be at the highest PID.
+
+Do note though: Processes without `frame()` get terminated immediately after reaching the runtime, to say, immediately. you can add `function frame() {}` to the end of your code and it will then stay open.
+
+`local` is present under `variables`.
+
+All the terms here will be explained in the next section.d
+
 # Step 2: Folder Structure
 Within the nordOS repo, which you generally won't need to edit, is all the nordOS parts.
 
@@ -98,20 +112,6 @@ Now, an explanation of all that:
 	- eg:
 		- `myFile hello world`
 		- args is this: `["hello", "world"]`
-
-Now, actually viewing your file on nordOS.
-
-You remember that original directory, thatbeaverdev.github.io?
-In there is a python script, `localServer.py`. You can run it (feel free to change the port), and then access nordOS from the browser.
-
-Default port is 8080, so try `http://localhost:555`. You should, in theory, be presented with the github.io homepage. From here, you can navigate to nordOS.
-
-But, before you code away, there is a trick to make it boot faster. You can add ?dev=true to the URL of nordOS and when restarting, it will skip the bootloader and boot without a file. Also, with this enabled, `sse` in the console will allow access to the system object.
-This also means you can access process data from `sse.processes[PID]`. Have a mess about! when you run your program, it gets the highest PID yet (rising order), so it should be at the highest PID.
-
-Do note though: Processes without `frame()` get terminated immediately after reaching the runtime, to say, immediately. you can add `function frame() {}` to the end of your code and it will then stay open.
-
-`local` is present under `variables`.
 
 # Step 2: System calls
 of course, an app isn't really an app without anything relating to calling the system. System calls are as follows:
