@@ -104,9 +104,9 @@ Now, actually viewing your file on nordOS.
 You remember that original directory, thatbeaverdev.github.io?
 In there is a python script, `localServer.py`. You can run it (feel free to change the port), and then access nordOS from the browser.
 
-Default port is 8080, so try `http://localhost:8080`. You should, in theory, be presented with the github.io homepage. From here, you can navigate to nordOS.
+Default port is 8080, so try `http://localhost:555`. You should, in theory, be presented with the github.io homepage. From here, you can navigate to nordOS.
 
-But, before you code away, there is a trick to make it boot faster. You can add ?dev to the URL of nordOS and when restarting, it will skip the bootloader and boot without a file. Also, with this enabled, `sse` in the console will allow access to the system object.
+But, before you code away, there is a trick to make it boot faster. You can add ?dev=true to the URL of nordOS and when restarting, it will skip the bootloader and boot without a file. Also, with this enabled, `sse` in the console will allow access to the system object.
 This also means you can access process data from `sse.processes[PID]`. Have a mess about! when you run your program, it gets the highest PID yet (rising order), so it should be at the highest PID.
 
 Do note though: Processes without `frame()` get terminated immediately after reaching the runtime, to say, immediately. you can add `function frame() {}` to the end of your code and it will then stay open.
